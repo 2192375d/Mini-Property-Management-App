@@ -1,9 +1,11 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import { PrismaClient } from "@prisma/client";
-import { neon, neonConfig } from "@neondatabase/serverless";
-import { PrismaNeon } from "@prisma/adapter-neon";
+import { neonConfig } from "@neondatabase/serverless";
+import { ExpressAuth } from "@auth/express";
+import GitHub from "@auth/express/providers/github";
+import Google from "@auth/express/providers/google";
+
 
 dotenv.config();
 
@@ -14,14 +16,24 @@ if (!connectionString) {
   throw new Error("DATABASE_URL is not set");
 }
 
-const sql = neon(connectionString);
-const adapter = new PrismaNeon(sql);
-const prisma = new PrismaClient({ adapter });
-
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.set("trust proxy", true);
+app.use("/auth", ExpressAuth({
+  providers: [
+    GitHub({
+      clientId: process.env.GITHUB_ID!, clientSecret:
+        process.env.GITHUB_SECRET!
+    }),
+    // Google({
+    //   clientId: process.env.GOOGLE_ID!, clientSecret:
+    //     process.env.GOOGLE_SECRET!
+    // }),
+  ],
+}));
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
