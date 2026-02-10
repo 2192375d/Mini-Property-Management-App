@@ -1,18 +1,12 @@
-import { PrismaClient } from "@prisma/client/extension";
-import { PrismaNeon } from "@prisma/adapter-neon";
-import express from "express";
+import { Router } from "express";
+import { prisma } from "../db";
 
-const connectionString = process.env.DATABASE_URL;
-const adapter = new PrismaNeon({ connectionString });
-const prisma = new PrismaClient({ adapter });
+const router = Router();
 
-const app = express()
-
-
-app.get("/properties", async (_req, res) => {
+router.get("/", async (_req, res) => {
   try {
     const properties = await prisma.property.findMany({
-      orderBy: { name: "asc" },
+      orderBy: { id: "asc" },
     });
     res.json(properties);
   } catch (error) {
@@ -21,18 +15,15 @@ app.get("/properties", async (_req, res) => {
   }
 });
 
-app.post("/properties", async (req, res) => {
+router.post("/", async (req, res) => {
   const { userId, name, address } = req.body ?? {};
 
   if (
     typeof userId !== "string" ||
-    userId.trim() === "" ||
     typeof name !== "string" ||
-    name.trim() === "" ||
-    typeof address !== "string" ||
-    address.trim() === ""
+    typeof address !== "string"
   ) {
-    return res.status(400).json({ error: "Invalid payload" });
+    return res.status(400).json({ error: "Invalid input" });
   }
 
   try {
@@ -45,3 +36,5 @@ app.post("/properties", async (req, res) => {
     res.status(500).json({ error: "Failed to create property" });
   }
 });
+
+export default router;
