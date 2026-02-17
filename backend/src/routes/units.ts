@@ -14,6 +14,13 @@ router.get("/", async (req: Request<{ propertyId: string }>, res) => {
     const units = await prisma.unit.findMany({
       where: { propertyId },
       orderBy: { id: "asc" },
+      include: {
+        leases: {
+          include: {
+            tenant: true,
+          },
+        },
+      },
     });
     res.json(units);
   } catch (error) {
