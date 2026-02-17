@@ -1,34 +1,35 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// import { useState } from 'react'
+import AppRoutes from './routes/AppRoutes'
+import NavBar from './components/NavBar'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const shellStyle: React.CSSProperties = {
+    maxWidth: '960px',
+    margin: '0 auto',
+    padding: '24px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
+    fontFamily: 'system-ui, sans-serif',
+    color: '#111',
+  }
+
+
+
+  const mainStyle: React.CSSProperties = {
+    background: '#fff',
+    border: '1px solid #e6e6e6',
+    borderRadius: '8px',
+    padding: '24px',
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div style={shellStyle}>
+      <NavBar />
+      <main style={mainStyle}>
+        <AppRoutes />
+      </main>
+    </div>
   )
 }
 
